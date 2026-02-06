@@ -1,0 +1,155 @@
+:root {
+  --admin-bg-main: #ffffff;
+  --admin-surface: #ffffff;
+  --admin-border: #d4d4d4;
+
+  --admin-text-main: #000000;
+  --admin-text-muted: #6b6b6b;
+
+  --admin-pill-bg: #000000;
+  --admin-pill-text: #ffffff;
+
+  --admin-btn-outline: #000000;
+
+  --admin-card-padding: 2rem;
+  --admin-section-gap: 4rem;
+
+  --admin-radius-lg: 12px;
+  --admin-radius-md: 8px;
+
+  --admin-heading: 32px;
+  --admin-subheading: 12px;
+
+  --admin-input-height: 40px;
+  --admin-input-radius: 8px;
+}
+
+.bg-admin-surface { background: var(--admin-surface); }
+.border-admin-border { border-color: var(--admin-border); }
+
+.admin-heading-title {
+  font-size: var(--admin-heading);
+  font-weight: 800;
+}
+
+.text-admin-text-muted {
+  color: var(--admin-text-muted);
+}
+
+
+
+@theme {
+  /* =========================
+     ADMIN COLOR SYSTEM
+  ========================= */
+  
+  /* Backgrounds */
+  --color-admin-bg: #FFFFFF;
+  --color-admin-sidebar-bg: #F8F8F8;
+  --color-admin-surface: #FFFFFF;
+  --color-admin-elevated: #F3F3F3;
+  
+  /* Neutral / Accents */
+  --color-admin-primary: #000000;
+  --color-admin-secondary: #525252; /* Used for stat cards */
+  --color-admin-accent: #000000;
+  
+  /* Text */
+  --color-admin-text-primary: #1A1A1A;
+  --color-admin-text-secondary: #666666;
+  --color-admin-text-inverse: #FFFFFF;
+  --color-admin-text-muted: #999999;
+  
+  /* Borders */
+  --color-admin-border: #EEEEEE;
+  --color-admin-border-dark: #DDDDDD;
+
+  /* Typography Scale (Admin Specific) */
+  --font-size-admin-stat: 3.5rem;   /* Large numbers in stat cards */
+  --font-size-admin-title: 1.25rem; /* Admin Panel title */
+
+  /* Radii */
+  --radius-admin-button: 0.125rem;
+  --radius-admin-input: 0.125rem;
+}
+
+@layer components {
+  /* LAYOUT COMPONENTS */
+  .admin-sidebar {
+    @apply bg-admin-sidebar-bg border-r border-admin-border px-8 py-10 fixed h-full w-64 z-50 transition-all;
+  }
+  
+  .admin-main {
+    @apply flex-1 p-10 ml-64 bg-admin-bg min-h-screen text-admin-text-primary;
+  }
+
+  /* TYPOGRAPHY */
+  .admin-heading-title {
+    @apply font-jetmono font-black uppercase tracking-[0.2em] text-admin-text-primary;
+  }
+  
+  .admin-section-header {
+    @apply text-admin-text-inverse bg-admin-primary px-4 py-1 inline-block uppercase text-xs font-black tracking-widest rounded-sm;
+  }
+
+  /* NAVIGATION */
+  .admin-nav-item {
+    @apply w-full flex items-center px-4 py-3 text-[11px] font-bold tracking-widest transition-all duration-200 font-inter uppercase text-admin-text-secondary hover:text-admin-text-primary hover:bg-admin-elevated rounded-lg mb-1;
+  }
+  
+  .admin-nav-item.active {
+    @apply bg-admin-secondary text-admin-text-inverse shadow-md;
+  }
+
+  /* STAT CARDS */
+  .admin-stat-container {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10;
+  }
+
+  .admin-stat-card {
+    @apply bg-admin-secondary p-8 rounded-xl flex flex-col justify-between aspect-[1.6/1];
+  }
+
+  .admin-stat-number {
+    @apply text-admin-text-inverse font-jetmono font-bold leading-none;
+    font-size: var(--font-size-admin-stat);
+  }
+
+  .admin-stat-label {
+    @apply text-admin-text-inverse uppercase text-xs font-black tracking-widest opacity-80 mt-2;
+  }
+
+  /* BUTTONS & INPUTS */
+  .admin-btn-pill {
+    @apply inline-flex items-center justify-center px-6 py-2 bg-admin-primary text-admin-text-inverse text-[10px] font-black uppercase tracking-widest rounded-full hover:opacity-80 transition-all;
+  }
+
+  .admin-btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-2 border border-admin-border-dark text-admin-text-secondary text-[10px] font-black uppercase tracking-widest rounded-full hover:bg-admin-elevated transition-all;
+  }
+
+  .admin-search-input {
+    @apply w-full pl-6 pr-12 py-3 bg-admin-bg border border-admin-border-dark text-admin-text-primary text-sm rounded-full focus:outline-none focus:border-admin-primary transition-all placeholder:text-admin-text-muted;
+  }
+
+  /* TABLES */
+  .admin-table-styled {
+    @apply w-full border-collapse overflow-hidden rounded-xl border border-admin-border;
+  }
+
+  .admin-table-header {
+    @apply bg-admin-secondary text-admin-text-inverse uppercase text-[10px] font-black tracking-widest;
+  }
+
+  .admin-table-header th {
+    @apply px-6 py-4 text-left;
+  }
+
+  .admin-table-row {
+    @apply bg-admin-surface border-b border-admin-border hover:bg-admin-sidebar-bg transition-colors;
+  }
+
+  .admin-table-cell {
+    @apply px-6 py-4 text-xs font-medium text-admin-text-secondary;
+  }
+}

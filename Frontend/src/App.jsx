@@ -1,70 +1,36 @@
-import React from "react";
-import { BrowserRouter, Routes, Route, Navigate, Outlet, useParams } from "react-router-dom";
-
-// ADMIN route tree (it already includes its own layout + guards)
-import { adminRoutes } from "./admin/app/routes";
-
-// Public layout pieces
-import Navbar from "./components/navbar";
-import Footer from "./components/footer";
-
-// Public pages
-import Home from "./pages/home";
-import Games from "./pages/games"; // static games landing page
-import Gameposts from "./pages/gameposts"; // published gameposts grid
-import Community from "./pages/community";
-
-import Login from "./pages/login";
-
-// Public game page (detail)
-import GamePage from "./pages/gamepost";
-
-// ---------- Public Site Layout ----------
-function PublicLayout() {
+import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom'
+import Navbar from './public/components/Navbar'
+import Footer from './public/components/Footer'
+import Gamepost from './public/pages/Games/Gamepost'
+import BlogPostPage from './public/pages/Blogs/BlogPostPage'
+import BlogDescPage from './public/pages/Blogs/BlogDescPage'
+import Inputblog from './public/pages/Blogs/inputblog'
+import Gamepage from './public/pages/Games/Games'
+import AdminDash from './admin/pages/AdminDash'
+import AboutMain from './public/pages/About/About'
+import ContactPage from './public/pages/Contact/Contact'
+function App() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <Router>
       <Navbar />
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <Footer />
-    </div>
-  );
-}
-
-// Backward-compat: /gamepost/:id -> /games/:gameId
-function OldGameRouteRedirect() {
-  const { id } = useParams();
-  return <Navigate to={`/games/${id}`} replace />;
-}
-
-export default function App() {
-  return (
-    <BrowserRouter>
       <Routes>
-        {/* Public app under one layout */}
-        <Route element={<PublicLayout />}>
-          <Route path="/" element={<Home />} />
-          {/* Static games marketing page */}
-          <Route path="/games" element={<Games />} />
-          {/* Published gameposts listing */}
-          <Route path="/Gameposts" element={<Gameposts />} />
-          <Route path="/gameposts" element={<Gameposts />} />
-          <Route path="/games/:gameId" element={<GamePage />} />
-          <Route path="/community" element={<Community />} />
-         
-          <Route path="/login" element={<Login />} />
+        {/* Public Routes */}
 
-          {/* Legacy redirect */}
-          <Route path="/gamepost/:id" element={<OldGameRouteRedirect />} />
-        </Route>
+        <Route path="/" element={<Gamepage />} />
+        <Route path="/about" element={<AboutMain />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/blog/:id" element={<BlogDescPage />} />
+        <Route path="/blogpost" element={<BlogPostPage />} />
+        <Route path="/game/:slug" element={<Gamepost />} />
+        <Route path="/inputblog" element={<Inputblog />} />
 
-        {/* Admin routes (own layout/guard are inside adminRoutes) */}
-        {adminRoutes}
 
-        {/* Global fallback */}
-        <Route path="*" element={<Navigate to="/" replace />} />
+        {/* Admin Routes */}
+        <Route path="/admin" element={<AdminDash />} />
       </Routes>
-    </BrowserRouter>
-  );
+      <Footer />
+    </Router>
+  )
 }
+
+export default App

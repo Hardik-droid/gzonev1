@@ -22,7 +22,7 @@ Write-Host "Starting Frontend Server..." -ForegroundColor Green
 Write-Host ""
 
 # Start frontend in new window
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$projectRoot\Frontend'; Write-Host 'Frontend Server' -ForegroundColor Green; Write-Host 'Running on: http://localhost:5173' -ForegroundColor Cyan; Write-Host 'Admin Panel: http://localhost:5173/admin/login' -ForegroundColor Cyan; Write-Host ''; npm run dev"
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$projectRoot\Frontend'; Write-Host 'Frontend Server' -ForegroundColor Green; Write-Host 'Running on: http://localhost:5173' -ForegroundColor Cyan; Write-Host 'Admin Panel: http://localhost:5173/admin' -ForegroundColor Cyan; Write-Host ''; npm run dev"
 
 Write-Host ""
 Write-Host "========================================" -ForegroundColor Cyan
@@ -31,7 +31,7 @@ Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Backend:  http://localhost:8000" -ForegroundColor Yellow
 Write-Host "Frontend: http://localhost:5173" -ForegroundColor Yellow
-Write-Host "Admin:    http://localhost:5173/admin/login" -ForegroundColor Yellow
+Write-Host "API Docs: http://localhost:8000/docs" -ForegroundColor Yellow
 Write-Host ""
 Write-Host "Login Credentials:" -ForegroundColor Cyan
 Write-Host "  Email:    admin@example.com" -ForegroundColor White

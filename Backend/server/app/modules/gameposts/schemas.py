@@ -6,6 +6,12 @@ from datetime import datetime, date
 
 # ---------- Nested schemas for complex fields ----------
 
+class GameplaySchema(BaseModel):
+    gameplay_title: Optional[str] = None
+    gameplay_title_desc: Optional[str] = None
+    paragraph: Optional[str] = None
+
+
 class ModeSchema(BaseModel):
     mode: str
     description: str
@@ -67,6 +73,8 @@ class GamePostIn(BaseModel):
 
     # Gameplay
     mechanics: List[str] = Field(default_factory=list)
+    gameplay: Optional[List[GameplaySchema | Dict[str, Any]]] = Field(default_factory=list)
+    gameplay_paragraph: Optional[str] = None
     modes: Optional[List[ModeSchema | Dict[str, Any]]] = Field(default_factory=list)
     controls: Optional[Dict[str, List[str]]] = Field(default_factory=dict)
 

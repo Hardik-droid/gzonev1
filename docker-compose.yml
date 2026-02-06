@@ -63,26 +63,5 @@ services:
       - "host.docker.internal:host-gateway"
     restart: always
 
-  # 🎮 React Frontend (Vite build + Nginx)
-  frontend:
-    build:
-      context: ./Frontend
-      dockerfile: Dockerfile
-      args:
-        # bake API URL into the frontend build so static files call the correct service
-        VITE_API_BASE_URL: http://api:8000/api/v1
-    container_name: gzs_frontend
-    ports:
-      # If you run Vite dev server inside the container, map 5173 -> 5173
-      - "5173:5173"
-      # If your Dockerfile builds static assets and serves them with nginx on container port 80,
-      # use the mapping below instead:
-      # - "5173:80"
-    environment:
-      - VITE_API_BASE_URL=http://api:8000/api/v1
-    depends_on:
-      - api
-    restart: always
-
 volumes:
   redis_data:

@@ -62,7 +62,7 @@ def create(db: Session, data: dict) -> GamePost:
         for item in to_list(user_reviews_list): db.add(UserReview(game_post_id=obj.game_post_id, **item))
         for item in to_list(achievements_list): db.add(Achievement(game_post_id=obj.game_post_id, **item))
 
-        db.commit()
+        db.flush()
         db.refresh(obj)
         return obj
     except Exception as e:
@@ -143,7 +143,7 @@ def update(db: Session, obj: GamePost, data: dict) -> GamePost:
         replace_relation(UserReview, user_reviews_list)
         replace_relation(Achievement, achievements_list)
 
-        db.commit()
+        db.flush()
         db.refresh(obj)
         return obj
     except Exception as e:
@@ -155,7 +155,7 @@ def delete(db: Session, obj: GamePost) -> None:
     """Delete a GamePost and its cascade relations."""
     try:
         db.delete(obj)
-        db.commit()
+        db.flush()
     except Exception as e:
         db.rollback()
         raise e

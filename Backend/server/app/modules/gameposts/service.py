@@ -93,9 +93,21 @@ def _normalize_payload(payload: dict) -> dict:
     
     normalized["storyline"]["paragraphs"] = payload.get("storyline") or payload.get("content")
     
-    normalized["gameplay"]["paragraph"] = payload.get("gameplay_paragraph")
-    normalized["gameplay"]["gameplay_title"] = payload.get("gameplay_title")
-    normalized["gameplay"]["gameplay_title_desc"] = payload.get("gameplay_title_desc")
+    # Handle gameplay list if present
+    if "gameplay" in payload and isinstance(payload["gameplay"], list):
+        normalized["gameplay"] = payload["gameplay"]
+        # If there's a separate paragraph field, try to attach it to the first block or as a separate block?
+        # The frontend sends 'gameplay' list of title/desc, and 'gameplay_paragraph' separate.
+        # The model has 'paragraph' on Gameplay table.
+        # We might need to distribute it or just set it on the first one.
+        if payload.get("gameplay_paragraph") and len(normalized["gameplay"]) > 0:
+            if isinstance(normalized["gameplay"][0], dict):
+                 normalized["gameplay"][0]["paragraph"] = payload.get("gameplay_paragraph")
+    else:
+        # Fallback to flat structure
+        normalized["gameplay"]["paragraph"] = payload.get("gameplay_paragraph")
+        normalized["gameplay"]["gameplay_title"] = payload.get("gameplay_title")
+        normalized["gameplay"]["gameplay_title_desc"] = payload.get("gameplay_title_desc")
     
     normalized["quick_control_overview"]["qco_title"] = payload.get("qco_title")
     normalized["quick_control_overview"]["qco_title_desc"] = payload.get("qco_title_desc")
